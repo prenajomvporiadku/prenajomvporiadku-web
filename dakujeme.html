@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ďakujeme za nákup — Prenájom v poriadku</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/pravne.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/suhlas.js" defer></script>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=dm-sans:400,500,700|lora:400i,600,700&display=swap">
+</head>
+<body>
+<div class="top"><div class="in"><a class="brand" href="/register-kratkodobych-prenajmov"><img src="/znak.svg" alt="">Prenájom v poriadku</a></div></div>
+<div class="wrap">
+<h1>Ďakujeme, platba prešla</h1>
+<p class="meta" id="obj"></p>
+
+<p>Balík hostiteľa 2027 vám práve odišiel e-mailom. V správe s predmetom <strong>„Váš Balík hostiteľa 2027 je pripravený na stiahnutie“</strong> je tlačidlo <strong>Stiahnuť balík</strong> so všetkými ôsmimi súbormi a faktúra.</p>
+
+<h2>Ako začať</h2>
+<ol>
+<li>Otvorte súbor <strong>01 – Prehľad povinností hostiteľa 2027</strong>. Za pár minút v ňom zistíte, čo musíte mať a dokedy.</li>
+<li>Ak už prenajímate cez Airbnb alebo Booking, zapíšte sa do registra na <a href="https://www.rpku.sk" rel="noopener">rpku.sk</a> do <strong>28. 2. 2027</strong>. Zápis je zadarmo.</li>
+<li>Postup zápisu do registra krok za krokom vám pošleme e-mailom najneskôr <strong>7. 1. 2027</strong>.</li>
+</ol>
+
+<h2>E-mail neprišiel?</h2>
+<p>Pozrite sa do priečinka Spam alebo Promo akcie. Ak tam nie je ani po 15 minútach, napíšte nám na <a href="mailto:info@prenajomvporiadku.sk">info@prenajomvporiadku.sk</a> a súbory vám pošleme ručne.</p>
+
+<footer>
+<p>BP WAY, s.r.o., Krátka ul. 3078/3, 934 01 Levice, IČO 44759771 · <a href="/obchodne-podmienky">Obchodné podmienky</a> · <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a> · <a href="#" data-cookie-settings>Nastavenia cookies</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var num = (q.get('cislo') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 30);
+  if (num) document.getElementById('obj').textContent = 'Objednávka č. ' + num;
+  // Purchase len raz na objednávku (obnovenie stránky ho nezopakuje)
+  var key = 'pvp_purchase_' + (num || 'bez-cisla');
+  var done = false;
+  try { done = localStorage.getItem(key) === '1'; } catch (e) {}
+  function fire(){
+    if (done || !window.pvpTrack) return;
+    var ok = window.pvpTrack('Purchase', {value: 34.90, currency: 'EUR', content_name: 'Balík hostiteľa 2027', content_type: 'product'});
+    if (ok) { try { localStorage.setItem(key, '1'); } catch (e) {} }
+    done = true;
+  }
+  if (document.readyState === 'complete') fire(); else window.addEventListener('load', fire);
+})();
+</script>
+</body>
+</html>
