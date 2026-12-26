@@ -304,6 +304,15 @@ footer{background:transparent}
 }
 /* zvýrazňovač pod vetou, pre koho je balík */
 .hero .pre span{background:linear-gradient(transparent 52%,#F7D58F 52%); -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 2px}
+/* tmavý ovál: 8 súborov */
+.hned{display:inline-block; background:#1F4E4A; color:#fff; border-radius:999px; padding:6px 14px; margin:0 0 12px; font-weight:800; font-size:14.5px; line-height:1.35}
+.head .hned{margin:6px 0 0; color:#fff} .hned b{color:#F0B95A}
+a.hned{text-decoration:none}
+.chips li:not(:last-child) a{display:inline-block; margin:-7px -12px; padding:7px 12px; color:inherit; font-weight:inherit; text-decoration:none}
+.bento .card:target{outline:3px solid #E9B44C; outline-offset:2px}
+@media(max-width:719px) and (max-height:700px){ .chips li:last-child{display:none} }
+@media(max-width:380px) and (min-height:600px) and (max-height:700px){ .top{padding-top:4px} .hero{padding-top:5px} .hero h1{font-size:29px; margin-bottom:6px} .hero h1 small{margin-bottom:3px} .hero .pre{margin-bottom:6px} .hned{margin-bottom:7px} .chips{margin-bottom:6px} }
+@media(max-width:719px) and (max-height:599px){ .hero .pre{margin-bottom:8px} .hned{margin-bottom:8px} .hero h1 small{margin-bottom:4px} .chips{margin-bottom:10px} }
 /* telefón: lišta cookies nezakryje tlačidlo na kúpu (skúšané vo WebKite, ako Safari) */
 @media(max-width:719px) and (min-height:600px){ .sticky.skryta ~ .pvp-cb{bottom:12px} }
 @media(max-width:719px) and (min-height:600px) and (max-height:700px){ .hero h1{font-size:31px} .hero .pre{margin-bottom:10px} .chips{margin-bottom:12px} .chips li{padding:3px 10px} }
@@ -337,7 +346,7 @@ footer{background:transparent}
   <div class="wrap">
     <div>
       <h1><small>Balík hostiteľa 2027</small>Od januára platí nový register. Dokumenty máte ešte dnes.</h1><p class="pre"><span>Pre majiteľov bytov, apartmánov, chát a izieb na&nbsp;Airbnb a&nbsp;Bookingu.</span></p>
-      <ul class="chips"><li>Domový poriadok SK/EN</li><li>Správy hosťom SK/EN</li><li>Uvítací list</li><li>Checklist</li><li>Kalkulačka ceny</li><li><a href="#balik">+ 3 ďalšie</a></li></ul>
+      <a class="hned" href="#balik"><b>8 súborov</b>&nbsp;e-mailom hneď po zaplatení&nbsp;↓</a><ul class="chips"><li><a href="#s-domovy">Domový poriadok SK/EN</a></li><li><a href="#s-spravy">Správy hosťom SK/EN</a></li><li><a href="#s-uvitaci">Uvítací list</a></li><li><a href="#s-check">Checklist</a></li><li><a href="#s-kalk">Kalkulačka ceny</a></li><li><a href="#balik">Čo je v balíku ↓</a></li></ul>
       <a class="btn" href="#cena" data-cta="hero">Kúpiť do 31. 12. za <span class="suma">34,90 €</span></a>
       <p class="nova-cena">Od 1. 1. 2027 bude cena <strong>49,90 €</strong></p>
     </div>
@@ -369,16 +378,16 @@ footer{background:transparent}
 
 <section id="balik">
   <div class="wrap">
-    <div class="head"><h2>Čo je v balíku</h2><p>8 súborov e-mailom hneď po zaplatení.</p></div>
+    <div class="head"><h2>Čo je v balíku</h2><p class="hned"><b>8 súborov</b>&nbsp;e-mailom hneď po zaplatení</p></div>
     <ol class="bento">
-      <li class="card prehlad"><span class="type">PDF · 4 strany</span><h3>Prehľad povinností hostiteľa</h3><p>Register, dane, kniha hostí a termíny.</p><a class="peek" href="/prehlad-obalka.webp" target="_blank" rel="noopener"><img src="/prehlad-obalka.webp" width="640" height="906" alt="Ukážka: Prehľad povinností hostiteľa" loading="lazy"></a></li>
-      <li class="card evidencia"><span class="type">Excel</span><h3>Kniha ubytovaných</h3><p>Termín hlásenia sa vypočíta sám.</p><div class="peek"><img src="/kniha-nahlad.webp" width="640" height="906" alt="Ukážka: Kniha ubytovaných" loading="lazy"></div></li>
-      <li class="card domovy"><span class="type">Word · SK a EN</span><h3>Domový poriadok</h3><p>Prepíšete žlté polia a vytlačíte.</p><a class="peek" href="/domovy-poriadok.webp" target="_blank" rel="noopener"><img src="/domovy-poriadok.webp" width="640" height="906" alt="Ukážka: Domový poriadok" loading="lazy"></a></li>
-      <li class="card uvitaci"><span class="type">Word · SK a EN</span><h3>Uvítací list</h3><p>Wi-Fi, príchod a odchod na jednej strane.</p><div class="peek"><img src="/uvitaci-list.webp" width="640" height="906" alt="Ukážka: Uvítací list" loading="lazy"></div></li>
-      <li class="card spravy"><span class="type">Word · 6 správ, SK a EN</span><h3>Správy hosťom</h3><p>Od rezervácie po prosbu o hodnotenie.</p><a class="peek" href="/spravy-hostom.webp" target="_blank" rel="noopener"><img src="/spravy-hostom.webp" width="640" height="906" alt="Ukážka: Správy hosťom" loading="lazy"></a></li>
-      <li class="card kalk"><span class="type">Excel</span><h3>Kalkulačka ceny a výnosu</h3><p>Čistý zárobok a minimálna cena za noc.</p><a class="peek" href="/kalkulacka.webp" target="_blank" rel="noopener"><img src="/kalkulacka.webp" width="620" height="834" alt="Ukážka: Kalkulačka ceny a výnosu" loading="lazy"></a></li>
-      <li class="card check"><span class="type">PDF · na tlač</span><h3>Checklist upratovania</h3><p>Jeden list na tri upratovania.</p><a class="peek" href="/checklist.webp" target="_blank" rel="noopener"><img src="/checklist.webp" width="640" height="906" alt="Ukážka: Checklist upratovania" loading="lazy"></a></li>
-      <li class="card hlas"><span class="type">PDF · 2 strany</span><h3>Hlásenie pobytu cudzinca</h3><p>Postup krok za krokom.</p><div class="peek"><img src="/hlasenie-cudzinca.webp" width="640" height="906" alt="Ukážka: Hlásenie pobytu cudzinca" loading="lazy"></div></li>
+      <li id="s-prehlad" class="card prehlad"><span class="type">PDF · 4 strany</span><h3>Prehľad povinností hostiteľa</h3><p>Register, dane, kniha hostí a termíny.</p><a class="peek" href="/prehlad-obalka.webp" target="_blank" rel="noopener"><img src="/prehlad-obalka.webp" width="640" height="906" alt="Ukážka: Prehľad povinností hostiteľa" loading="lazy"></a></li>
+      <li id="s-evidencia" class="card evidencia"><span class="type">Excel</span><h3>Kniha ubytovaných</h3><p>Termín hlásenia sa vypočíta sám.</p><div class="peek"><img src="/kniha-nahlad.webp" width="640" height="906" alt="Ukážka: Kniha ubytovaných" loading="lazy"></div></li>
+      <li id="s-domovy" class="card domovy"><span class="type">Word · SK a EN</span><h3>Domový poriadok</h3><p>Prepíšete žlté polia a vytlačíte.</p><a class="peek" href="/domovy-poriadok.webp" target="_blank" rel="noopener"><img src="/domovy-poriadok.webp" width="640" height="906" alt="Ukážka: Domový poriadok" loading="lazy"></a></li>
+      <li id="s-uvitaci" class="card uvitaci"><span class="type">Word · SK a EN</span><h3>Uvítací list</h3><p>Wi-Fi, príchod a odchod na jednej strane.</p><div class="peek"><img src="/uvitaci-list.webp" width="640" height="906" alt="Ukážka: Uvítací list" loading="lazy"></div></li>
+      <li id="s-spravy" class="card spravy"><span class="type">Word · 6 správ, SK a EN</span><h3>Správy hosťom</h3><p>Od rezervácie po prosbu o hodnotenie.</p><a class="peek" href="/spravy-hostom.webp" target="_blank" rel="noopener"><img src="/spravy-hostom.webp" width="640" height="906" alt="Ukážka: Správy hosťom" loading="lazy"></a></li>
+      <li id="s-kalk" class="card kalk"><span class="type">Excel</span><h3>Kalkulačka ceny a výnosu</h3><p>Čistý zárobok a minimálna cena za noc.</p><a class="peek" href="/kalkulacka.webp" target="_blank" rel="noopener"><img src="/kalkulacka.webp" width="620" height="834" alt="Ukážka: Kalkulačka ceny a výnosu" loading="lazy"></a></li>
+      <li id="s-check" class="card check"><span class="type">PDF · na tlač</span><h3>Checklist upratovania</h3><p>Jeden list na tri upratovania.</p><a class="peek" href="/checklist.webp" target="_blank" rel="noopener"><img src="/checklist.webp" width="640" height="906" alt="Ukážka: Checklist upratovania" loading="lazy"></a></li>
+      <li id="s-hlas" class="card hlas"><span class="type">PDF · 2 strany</span><h3>Hlásenie pobytu cudzinca</h3><p>Postup krok za krokom.</p><div class="peek"><img src="/hlasenie-cudzinca.webp" width="640" height="906" alt="Ukážka: Hlásenie pobytu cudzinca" loading="lazy"></div></li>
     </ol>
     <div class="neskor"><h3>Návod na zápis do registra</h3><p>Pošleme najneskôr 7. 1. 2027.</p></div>
   </div>
