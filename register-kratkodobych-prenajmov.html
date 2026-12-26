@@ -302,6 +302,8 @@ footer{background:transparent}
   .price-box .btn{padding-left:10px; padding-right:10px; font-size:16.5px}
   body .pvp-cb{padding:12px 14px; font-size:13px; line-height:1.4} body .pvp-cb p{margin-bottom:9px}
 }
+/* zvýrazňovač pod vetou, pre koho je balík */
+.hero .pre span{background:linear-gradient(transparent 52%,#F7D58F 52%); -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 2px}
 /* telefón: lišta cookies nezakryje tlačidlo na kúpu (skúšané vo WebKite, ako Safari) */
 @media(max-width:719px) and (min-height:600px){ .sticky.skryta ~ .pvp-cb{bottom:12px} }
 @media(max-width:719px) and (min-height:600px) and (max-height:700px){ .hero h1{font-size:31px} .hero .pre{margin-bottom:10px} .chips{margin-bottom:12px} .chips li{padding:3px 10px} }
@@ -334,7 +336,7 @@ footer{background:transparent}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1><small>Balík hostiteľa 2027</small>Od januára platí nový register. Dokumenty máte ešte dnes.</h1><p class="pre">Pre majiteľov bytov, apartmánov, chát a izieb na&nbsp;Airbnb a&nbsp;Bookingu.</p>
+      <h1><small>Balík hostiteľa 2027</small>Od januára platí nový register. Dokumenty máte ešte dnes.</h1><p class="pre"><span>Pre majiteľov bytov, apartmánov, chát a izieb na&nbsp;Airbnb a&nbsp;Bookingu.</span></p>
       <ul class="chips"><li>Domový poriadok SK/EN</li><li>Správy hosťom SK/EN</li><li>Uvítací list</li><li>Checklist</li><li>Kalkulačka ceny</li><li><a href="#balik">+ 3 ďalšie</a></li></ul>
       <a class="btn" href="#cena" data-cta="hero">Kúpiť do 31. 12. za <span class="suma">34,90 €</span></a>
       <p class="nova-cena">Od 1. 1. 2027 bude cena <strong>49,90 €</strong></p>
