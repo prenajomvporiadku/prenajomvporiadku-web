@@ -58,6 +58,13 @@ footer .sep{margin:0 8px; color:#C8BBA3}
 .promo .sep{color:#7FA29C; margin:0 10px}
 .promo .go{display:inline-block; margin-left:14px; background:#F2B65A; color:#1D2B29; font-weight:700; font-size:15px; padding:5px 12px; border-radius:5px}
 .promo:hover .go{background:#FFC66E}
+.promo .odp{display:inline-flex; gap:6px; align-items:center; margin-left:18px; font-size:14px; vertical-align:middle}
+.promo .odp[hidden]{display:none}
+.promo .odp i{font-style:normal; margin-right:2px; white-space:nowrap}
+.promo .odp span{background:#F5EFE3; color:#1D2B29; border-radius:5px; padding:3px 8px; white-space:nowrap}
+.promo .odp b{color:#1D2B29; font-size:18px; margin-right:3px; font-variant-numeric:tabular-nums}
+@media(max-width:860px){ .promo .go{display:none} .promo .odp:not([hidden]){display:flex; justify-content:center; margin:7px 0 0; gap:5px} .promo .odp span{padding:3px 7px} .promo .odp b{font-size:17px} }
+@media(max-width:374px){ .promo .odp{font-size:12px} .promo .odp span{padding:3px 5px} .promo .odp b{font-size:15px} }
 @media(max-width:719px){ .promo{font-size:15px; padding:9px 12px} .promo b{font-size:19px} .promo .go,.promo .sep{display:none} .promo .raz{display:block; font-size:15px} }
 
 /* tlačidlo */
@@ -340,7 +347,7 @@ a.hned{text-decoration:none}
 
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 
-<a class="promo" href="#cena" data-cta="lista"><b>34,90 €</b> <span class="until">do 10. 1.</span> <span class="raz">bez mesačných poplatkov</span><span class="go">Kúpiť</span></a>
+<a class="promo" href="#cena" data-cta="lista"><b>34,90 €</b> <span class="until">do 10. 1.</span> <span class="raz">bez mesačných poplatkov</span><span class="odp" id="odpocet" role="timer" aria-live="off" hidden><i>garantujeme ešte</i><span><b data-j="d"></b>d</span><span><b data-j="h"></b>h</span><span><b data-j="m"></b>min</span><span><b data-j="s"></b>s</span></span><span class="go">Kúpiť</span></a>
 
 <header class="top">
   <div class="bar">
@@ -499,6 +506,20 @@ a.hned{text-decoration:none}
   <span>34,90 € do 10. 1.</span>
   <a class="btn" href="#cena" data-cta="sticky">Kúpiť</a>
 </div>
+
+<script id="odpocet-js">
+(function(){
+  var e = document.getElementById('odpocet'), k = Date.parse('2027-01-11T00:00:00+01:00');
+  if (!e) return;
+  (function t(){
+    var z = Math.floor((k - Date.now()) / 1000);
+    if (z <= 0) { e.hidden = true; return; }
+    var v = {d: Math.floor(z/86400), h: Math.floor(z%86400/3600), m: Math.floor(z%3600/60), s: z%60};
+    for (var i in v) e.querySelector('[data-j="' + i + '"]').textContent = i === 'd' ? v[i] : ('0' + v[i]).slice(-2);
+    e.hidden = false; setTimeout(t, 1000);
+  })();
+})();
+</script>
 
 <script id="lista">
 (function(){
