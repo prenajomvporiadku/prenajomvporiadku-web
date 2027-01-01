@@ -338,6 +338,17 @@ a.hned{text-decoration:none}
   body .pvp-cb button{padding:7px 18px; font-size:14px}
   body .sticky.skryta ~ .pvp-cb{bottom:8px}
 }
+
+.promo.akc{display:flex; justify-content:center; align-items:center; gap:14px; white-space:nowrap}
+.akc .zl{background:#E4432B; color:#fff; font-size:17px; font-weight:800; border-radius:6px; padding:5px 11px; line-height:1.2}
+.akc .od{font-weight:400; color:#F5EFE3}
+.promo.akc .odp:not([hidden]){display:inline-flex; margin:0; gap:5px; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums}
+.promo.akc .go{margin:0}
+.zlava-box{display:inline-block; background:#E4432B; color:#fff; font-weight:800; font-size:1.35rem; line-height:1.2; border-radius:9px; padding:9px 18px; transform:rotate(-2deg); margin:8px 0 6px}
+.price-box .od-box{margin:4px 0 0; font-weight:600; color:var(--muted)}
+.po-akcii .zl,.po-akcii .akc .od,.po-akcii .zlava-box,.po-akcii .od-box{display:none}
+@media(max-width:860px){ .promo.akc{gap:9px; padding:10px 8px} .akc .zl{font-size:14.5px; padding:4px 8px} .akc .until,.akc .od{display:none} .promo.akc b.cn{font-size:19px} .promo.akc .odp:not([hidden]){font-size:15px} }
+@media(max-width:374px){ .promo.akc{gap:7px} .akc .zl{font-size:13px; padding:4px 6px} .promo.akc b.cn{font-size:17px} .promo.akc .odp:not([hidden]){font-size:13.5px} }
 </style>
 <script src="/suhlas.js" defer></script>
 <link rel="preconnect" href="https://fonts.bunny.net">
@@ -347,7 +358,7 @@ a.hned{text-decoration:none}
 
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 
-<a class="promo" href="#cena" data-cta="lista"><b>34,90 €</b> <span class="until">do 10. 1.</span> <span class="raz">bez mesačných poplatkov</span><span class="odp" id="odpocet" role="timer" aria-live="off" hidden><i>garantujeme ešte</i><span><b data-j="d"></b>d</span><span><b data-j="h"></b>h</span><span><b data-j="m"></b>min</span><span><b data-j="s"></b>s</span></span><span class="go">Kúpiť</span></a>
+<a class="promo akc" href="#cena" data-cta="lista"><span class="zl">30 % ZĽAVA</span><b class="cn">34,90 €</b><span class="until">do 10. 1.</span><span class="od">od 11. 1. 49,90 €</span><time class="odp" id="odpocet" role="timer" aria-live="off" hidden></time><em class="go" style="font-style:normal">Kúpiť</em></a>
 
 <header class="top">
   <div class="bar">
@@ -437,8 +448,9 @@ a.hned{text-decoration:none}
     <h2>Cena</h2>
     <div class="price-box" style="margin-top:24px">
       <div class="label">Balík hostiteľa 2027</div>
-      <div class="price">34,90 €</div>
-      <p class="price-until">do 10. 1. 2027</p>
+      <div class="zlava-box">30 % ZĽAVA</div><div class="price">34,90 €</div>
+      <p class="price-until">do nedele 10. 1. 2027</p>
+      <p class="od-box">od 11. 1. za 49,90 €</p>
       <p style="margin:20px 0 6px;font-size:1.3rem;line-height:1.3;font-weight:700;color:#1f4e4a">Zaplatíte raz.<br>Žiadne mesačné poplatky.</p>
       <p class="price-note">Súbory vám zostanú a aktualizácie počas roka 2027 máte v cene. Cena je s DPH a platí pre všetky vaše ubytovania.</p>
       <a class="btn btn-wide" href="https://form.simpleshop.cz/lKJmA/buy/" data-cta="cena">Kúpiť do 10. 1. za <span class="suma">34,90 €</span></a>
@@ -511,11 +523,12 @@ a.hned{text-decoration:none}
 (function(){
   var e = document.getElementById('odpocet'), k = Date.parse('2027-01-11T00:00:00+01:00');
   if (!e) return;
+  function d(n){ return ('0' + n).slice(-2); }
   (function t(){
     var z = Math.floor((k - Date.now()) / 1000);
-    if (z <= 0) { e.hidden = true; return; }
-    var v = {d: Math.floor(z/86400), h: Math.floor(z%86400/3600), m: Math.floor(z%3600/60), s: z%60};
-    for (var i in v) e.querySelector('[data-j="' + i + '"]').textContent = i === 'd' ? v[i] : ('0' + v[i]).slice(-2);
+    if (z <= 0) { e.hidden = true; document.documentElement.classList.add('po-akcii'); return; }
+    var n = Math.floor(z/86400);
+    e.textContent = 'ešte ' + (n ? n + ' d ' : '') + d(Math.floor(z%86400/3600)) + ':' + d(Math.floor(z%3600/60)) + ':' + d(z%60);
     e.hidden = false; setTimeout(t, 1000);
   })();
 })();
